@@ -9,10 +9,22 @@ const name = 'Mario';
 
 
 // Dichiara la funzione qui.
-
+function salutaPerOra(nome) {
+    const oraCorrente = new Date().getHours();
+    let saluto;
+    if (oraCorrente < 13) {
+        saluto = 'Buongiorno';
+    } else if (oraCorrente < 17) {
+        saluto = 'Buon pomeriggio';
+    } else {
+        saluto = 'Buonasera';
+    }
+    return `${saluto} ${nome}.`;
+}
 
 // Invoca la funzione qui e stampa il risultato in console
-
+const messaggio = salutaPerOra(name);
+console.log(messaggio);
 
 
 //Risultato atteso se si passa 'Mario' alle 18: // Buonasera Mario.
